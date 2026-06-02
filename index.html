@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para o Meu Amor ❤️</title>
+    <style>
+        /* DESIGN DO SITE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe3e3 0%, #ffd1d1 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden; /* Impede barras de rolagem quando o botão foge */
+            position: relative;
+        }
+
+        .card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(222, 82, 82, 0.2);
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            z-index: 10;
+            transition: transform 0.3s ease;
+        }
+
+        h1 {
+            color: #d63031;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #4f4f4f;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .highlight {
+            color: #d63031;
+            font-weight: bold;
+        }
+
+        /* BOTÕES INTERATIVOS */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            height: 50px; /* Mantém o espaço reservado para os botões */
+            position: relative;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .btn-yes {
+            background-color: #d63031;
+            color: white;
+            box-shadow: 0 4px 15px rgba(214, 48, 49, 0.4);
+            z-index: 11;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            background-color: #e17055;
+        }
+
+        /* O botão "Não" ganha transição suave para o salto */
+        .btn-no {
+            background-color: #b2bec3;
+            color: white;
+            transition: left 0.1s ease, top 0.1s ease;
+            z-index: 12;
+        }
+
+        /* ANIMAÇÃO DOS CORAÇÕES */
+        .heart {
+            position: absolute;
+            color: #ff7675;
+            font-size: 1.5rem;
+            animation: fall linear forwards;
+            z-index: 1;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* EFEITO DE TRANSIÇÃO DA MENSAGEM */
+        .hidden-message {
+            display: none;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Ajustes para ecrãs mais pequenos (Telemóveis) */
+        @media (max-width: 480px) {
+            h1 { font-size: 1.8rem; }
+            p { font-size: 1rem; }
+            .btn { padding: 10px 24px; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CAIXA PRINCIPAL -->
+    <div class="card" id="mainCard">
+        <div id="quizSection">
+            <h1>Para a miúda mais incrível do mundo... ❤️</h1>
+            
+            <p>Fiz este cantinho na internet só para te lembrar do quanto és especial para mim. O meu mundo ficou muito mais bonito desde que entraste nele, e não há um único dia em que não tenha orgulho em ter-te ao meu lado.</p>
+            
+            <p class="highlight">Amas-me tanto como eu te amo a ti?</p>
+            
+            <div class="btn-container">
+                <button class="btn btn-yes" onclick="showLove()">Sim!</button>
+                <!-- Ativa a fuga tanto no rato (PC) como no toque (Telemóvel) -->
+                <button class="btn btn-no" id="noBtn" onmouseover="flyAway()" ontouchstart="flyAway(event)">Não</button>
+            </div>
+        </div>
+
+        <!-- MENSAGEM SECRETA -->
+        <div id="secretSection" class="hidden-message">
+            <h1>Sabia que ias dizer que sim! 🥰</h1>
+            <p>Obrigado por seres a minha parceira, a minha melhor amiga e o meu amor. Prometo cuidar de ti, fazer-te sorrir e amar-te cada vez mais.</p>
+            <p class="highlight">Para sempre, do teu André. ❤️</p>
+        </div>
+    </div>
+
+    <!-- INTERATIVIDADE (JAVASCRIPT) -->
+    <script>
+        // Função para fazer o botão "Não" fugir do utilizador
+        function flyAway(event) {
+            // Se for no telemóvel, impede que o clique real aconteça enquanto o botão foge
+            if(event) {
+                event.preventDefault();
+            }
+
+            const noBtn = document.getElementById('noBtn');
+            
+            // Calcula limites para o botão não fugir completamente para fora do ecrã visível
+            const padding = 50;
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+            
+            // Gera coordenadas aleatórias seguras
+            let randomX = Math.floor(Math.random() * maxX);
+            let randomY = Math.floor(Math.random() * maxY);
+
+            // Garante que os valores nunca sejam negativos
+            randomX = Math.max(padding, randomX);
+            randomY = Math.max(padding, randomY);
+            
+            // Aplica a nova posição absoluta
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Função que mostra o ecrã final e inicia o efeito romântico
+        function showLove() {
+            document.getElementById('quizSection').style.display = 'none';
+            document.getElementById('secretSection').style.display = 'block';
+            
+            // Cria corações continuamente a cada 150 milissegundos
+            setInterval(createHeart, 150);
+        }
+
+        // Função que gera os corações em queda livre
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            
+            // Variedade de elementos visuais
+            const heartTypes = ['❤️', '💖', '💝', '💕', '✨'];
+            heart.innerText = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+            
+            // Customização aleatória para um efeito mais natural
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = Math.random() * 20 + 15 + "px";
+            heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+            
+            document.body.appendChild(heart);
+            
+            // Remove do HTML após a queda para não pesar no telemóvel
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+    </script>
+</body>
+</html>
